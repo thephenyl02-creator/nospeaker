@@ -19,7 +19,7 @@ public static class NospeakerWinTouchpad {
 }
 '@
 if(-not ('NospeakerWinTouchpad' -as [type])){Add-Type -TypeDefinition $source}
-$report=[ordered]@{platform='Windows';architecture=$env:PROCESSOR_ARCHITECTURE;build=[Environment]::OSVersion.Version.Build;precisionTouchpad=$null;touchpadFeedback=$null;clickForce=$null;maxContacts=$null;inputHapticsApi=$false;inputHapticsSupported=$null;hapticDevicePresent=$null;customFrequency=$false;errors=@()}
+$report=[ordered]@{platform='Windows';architecture=$(try { switch ((Get-CimInstance Win32_Processor | Select-Object -First 1).Architecture) {0 {'x86'} 9 {'x64'} 12 {'ARM64'} default {'unknown'}} } catch {'unknown'});build=[Environment]::OSVersion.Version.Build;precisionTouchpad=$null;touchpadFeedback=$null;clickForce=$null;maxContacts=$null;inputHapticsApi=$false;inputHapticsSupported=$null;hapticDevicePresent=$null;customFrequency=$false;errors=@()}
 try{
   $p=[NospeakerWinTouchpad]::Probe()
   $report.precisionTouchpad=[bool]($p[3] -band 1)
